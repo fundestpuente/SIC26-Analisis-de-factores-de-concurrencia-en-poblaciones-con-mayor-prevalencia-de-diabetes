@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R²D2-253K · Perfiles de riesgo de diabetes</title>
+  <meta name="description" content="Prevalencia de diabetes tipo 2 por combinación de factores de riesgo en 253,680 adultos (BRFSS 2015).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Armata&family=Candal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="logo" href="#inicio">R²D2<span>-253K</span></a>
+      <div class="nav-links">
+        <a href="#hallazgos">Hallazgos</a>
+        <a href="#factores">Factores</a>
+        <a href="#perfiles">Perfiles</a>
+        <a href="#tamizaje">Tamizaje</a>
+        <a href="#datos">Datos</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="wrap">
+      <p class="hero-kicker">BRFSS 2015 · 253,680 adultos</p>
+      <h1>Perfiles de riesgo de <em>diabetes tipo 2</em></h1>
+      <p class="lead">Prevalencia según la combinación de factores de riesgo, y qué grupos priorizar en el tamizaje.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">13.9%</div><div class="lbl">prevalencia base</div></div>
+        <div class="hero-stat"><div class="num pink">52.3%</div><div class="lbl">con los 5 factores a la vez</div></div>
+        <div class="hero-stat"><div class="num teal">29.4%</div><div class="lbl">de los casos en el 10% priorizado</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="hallazgos">
+    <div class="wrap">
+      <h2 class="section-title">Prevalencia según el número de factores simultáneos</h2>
+      <p class="section-lead">Factores contados: hipertensión, colesterol alto, obesidad (IMC ≥ 30), dificultad para caminar y sedentarismo.</p>
+
+      <div class="chart-card">
+        <div class="chart-box"><canvas id="chart-accumulation"></canvas></div>
+      </div>
+
+      <div class="callout">
+        <div class="big">57.4%</div>
+        <p>de los casos se concentran en el <strong>24.7%</strong> de la población que tiene 3 o más factores.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="factores" class="band">
+    <div class="wrap">
+      <div class="carousel-head">
+        <h2 class="section-title">Prevalencia por factor</h2>
+        <div class="carousel-nav">
+          <button class="arrow" id="prev" aria-label="Factor anterior">‹</button>
+          <button class="arrow" id="next" aria-label="Factor siguiente">›</button>
+        </div>
+      </div>
+
+      <div class="carousel" id="carousel">
+        <div class="track" id="track">
+          <article class="slide">
+            <div class="slide-text">
+              <span class="slide-num">01</span>
+              <h3>Hipertensión</h3>
+              <p class="slide-stat">×4.1</p>
+              <p>Prevalencia de 24.4% con hipertensión frente a 6.0% sin ella. Es el factor con mayor asociación en el modelo multivariable.</p>
+            </div>
+            <div class="slide-chart"><canvas id="chart-bp"></canvas></div>
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <span class="slide-num">02</span>
+              <h3>Índice de masa corporal</h3>
+              <p class="slide-stat">×5.2</p>
+              <p>La prevalencia pasa de 5.7% con peso normal a 29.9% con obesidad II–III (categorías OMS).</p>
+            </div>
+            <div class="slide-chart"><canvas id="chart-bmi"></canvas></div>
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <span class="slide-num">03</span>
+              <h3>Edad</h3>
+              <p class="slide-stat">21.8%</p>
+              <p>Máximo entre los 70 y 74 años. Desde los 60 la prevalencia supera la base de la muestra.</p>
+            </div>
+            <div class="slide-chart"><canvas id="chart-age"></canvas></div>
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <span class="slide-num">04</span>
+              <h3>Ingreso anual del hogar</h3>
+              <p class="slide-stat">×3.3</p>
+              <p>26.2% en el tramo de 10 a 15 mil USD frente a 8.0% en el tramo de 75 mil o más.</p>
+            </div>
+            <div class="slide-chart"><canvas id="chart-income"></canvas></div>
+          </article>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="perfiles">
+    <div class="wrap">
+      <h2 class="section-title">Perfiles prioritarios</h2>
+      <p class="section-lead">Hipertensión + colesterol alto + obesidad, por grupo de edad. Selecciona perfiles para ver qué parte de la población y de los casos cubren juntos.</p>
+
+      <div class="profiles-card">
+        <div class="sort-bar">
+          <span>Ordenar por</span>
+          <button class="sort active" data-sort="prevalence">Prevalencia</button>
+          <button class="sort" data-sort="pctCases">% de casos</button>
+          <button class="sort" data-sort="age">Edad</button>
+        </div>
+        <div class="profile-list" id="profile-list"></div>
+        <div class="coverage">
+          <div><span class="cov-num" id="cov-n">7</span><span class="cov-lbl">perfiles seleccionados</span></div>
+          <div><span class="cov-num" id="cov-pop">10.3%</span><span class="cov-lbl">de la población</span></div>
+          <div><span class="cov-num pink" id="cov-cases">30.2%</span><span class="cov-lbl">de los casos</span></div>
+          <div><span class="cov-num teal" id="cov-eff">2.9×</span><span class="cov-lbl">vs. tamizaje al azar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tamizaje" class="band">
+    <div class="wrap">
+      <h2 class="section-title">Casos detectados según el presupuesto</h2>
+      <p class="section-lead">Tamizando primero los perfiles de mayor prevalencia (hipertensión, colesterol, obesidad y edad).</p>
+
+      <div class="sim-panel">
+        <div class="sim-control">
+          <label for="budget">Población que se puede tamizar</label>
+          <div class="budget" id="budget-out">10%</div>
+          <input type="range" id="budget" min="1" max="100" step="1" value="10">
+        </div>
+        <div class="sim-result"><div class="num" id="cases-out">29.4%</div><div class="lbl">de los casos detectados</div></div>
+        <div class="sim-result"><div class="num teal" id="eff-out">2.9×</div><div class="lbl">vs. tamizaje al azar</div></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Curva de cobertura</h3>
+        <div class="chart-box"><canvas id="chart-gain"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Lo que confirma el análisis estadístico</h3>
+        <p class="sub">Regresión logística multivariable: odds ratio ajustado con IC 95%. A la derecha de 1, más riesgo; a la izquierda, menos. En gris, no significativo.</p>
+        <div class="chart-box"><canvas id="chart-or"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="datos">
+    <div class="wrap">
+      <h2 class="section-title">Datos y método</h2>
+      <div class="data-grid">
+        <div class="data-box blue"><span class="data-num">253,680</span><span class="data-lbl">adultos de EE. UU., Behavioral Risk Factor Surveillance System 2015 (CDC)</span></div>
+        <div class="data-box pink"><span class="data-num">22</span><span class="data-lbl">indicadores de salud, hábitos y nivel socioeconómico, sin valores nulos</span></div>
+        <div class="data-box teal"><span class="data-num">35,346</span><span class="data-lbl">personas con diabetes diagnosticada</span></div>
+      </div>
+      <div class="method">
+        <span class="method-tag">Método</span>
+        <p>Análisis descriptivo por grupos, índice de acumulación de cinco factores, prueba chi-cuadrado con V de Cramér y regresión logística multivariable.</p>
+      </div>
+
+      <h3 class="limits-title">Límites</h3>
+      <ul class="limits">
+        <li><strong>Autorreporte.</strong> Posible sesgo de recuerdo y subdiagnóstico.</li>
+        <li><strong>Transversal.</strong> Muestra asociaciones, no causalidad.</li>
+        <li><strong>Variable objetivo.</strong> Solo diabetes diagnosticada; la prediabetes queda en la clase negativa.</li>
+        <li><strong>Población de EE. UU.</strong> Para Ecuador, replicar con datos locales (ENSANUT, MSP).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="logo">R²D2-253K</div>
+      <div class="foot-meta">
+        <span>Samsung Innovation Campus · Módulo de Python · Ecuador 2026 · Sección EC-A</span>
+        <span>Datos: CDC BRFSS 2015</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
