@@ -73,7 +73,7 @@ ANÁLISIS Y VISUALIZACIÓN DE LA CALIDAD DEL AIRE/
 
 ---
 
-## ✅ Herramientas Implementadas
+## ✅ Herramientas Implementadas 
 - **Lenguaje:** Python 3.13+
 - **Librerías principales:** `pandas, numpy, matplotlib, seaborn`
 - **Otras herramientas:** `Jupyter Notebook / VS Code, Git + GitHub`
