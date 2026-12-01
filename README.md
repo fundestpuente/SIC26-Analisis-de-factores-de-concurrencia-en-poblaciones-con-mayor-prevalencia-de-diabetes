@@ -81,7 +81,7 @@ ANÁLISIS Y VISUALIZACIÓN DE LA CALIDAD DEL AIRE/
 ---
 
 ## 🌱 Impacto del Proyecto
-Este análisis puede ayudar a las autoridades de salud pública a orientar sus programas de tamizaje y prevención de diabetes hacia los perfiles de mayor riesgo, en lugar de distribuir los recursos de forma uniforme. Al identificar qué combinaciones de factores (indicadores de salud, hábitos de vida y nivel socioeconómico) concentran la mayor prevalencia de prediabetes y diabetes, el proyecto aporta criterios concretos para decidir a quién llegar primero.
+Este análisis puede ayudar a las autoridades de salud pública a orientar sus programas de tamizaje y prevención de diabetes hacia los perfiles de mayor riesgo, en lugar de distribuir los recursos de forma uniforme. Al identificar qué combinaciones de factores (indicadores de salud, hábitos de vida y nivel socioeconómico) concentran la mayor prevalencia de diabetes, el proyecto aporta criterios concretos para decidir a quién llegar primero.
 
 Además, la metodología es replicable: el mismo proceso de limpieza, análisis y comparación de grupos podría aplicarse a encuestas de salud de otros países, incluido Ecuador, para obtener conclusiones adaptadas a su propia población.
 
